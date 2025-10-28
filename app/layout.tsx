@@ -12,8 +12,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'Your App',
-  description: 'Your app description',
+  title: 'CCC',
+  description: 'CCC Application',
 };
 
 export default function RootLayout({
