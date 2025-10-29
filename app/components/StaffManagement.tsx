@@ -151,7 +151,7 @@ const StaffManagement: React.FC = () => {
             <Card.Body>
               <div className="d-flex justify-content-between align-items-center">
                 <div>
-                  <h6 className="text-muted">Total Staff</h6>
+                  <h6 className="text-white">Total Staff</h6>
                   <h3 className="fw-bold text-primary">{totalStaff}</h3>
                 </div>
                 <div className="bg-primary bg-opacity-25 p-3 rounded">
@@ -166,7 +166,7 @@ const StaffManagement: React.FC = () => {
             <Card.Body>
               <div className="d-flex justify-content-between align-items-center">
                 <div>
-                  <h6 className="text-muted">Active Staff</h6>
+                  <h6 className="text-white">Active Staff</h6>
                   <h3 className="fw-bold text-success">{activeStaff}</h3>
                 </div>
                 <div className="bg-success bg-opacity-25 p-3 rounded">
@@ -181,7 +181,7 @@ const StaffManagement: React.FC = () => {
             <Card.Body>
               <div className="d-flex justify-content-between align-items-center">
                 <div>
-                  <h6 className="text-muted">Offline Staff</h6>
+                  <h6 className="text-white">Offline Staff</h6>
                   <h3 className="fw-bold text-warning">{offlineStaff}</h3>
                 </div>
                 <div className="bg-warning bg-opacity-25 p-3 rounded">

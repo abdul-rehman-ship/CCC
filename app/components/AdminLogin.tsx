@@ -82,7 +82,7 @@ const AdminLogin: React.FC = () => {
                 </Form>
 
                 <div className="text-center mt-4">
-                  <small className="text-muted">
+                  <small className="text-white">
                     Secure admin access • Session: 30 minutes
                   </small>
                 </div>

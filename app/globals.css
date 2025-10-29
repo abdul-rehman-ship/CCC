@@ -1,5 +1,8 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
+/* Import Poppins via CSS if not using Next.js font optimization */
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); */
+
 :root {
   --bg-dark: #0f172a;
   --bg-gray-800: #1f2937;
@@ -7,9 +10,21 @@
   --bg-gray-600: #4b5563;
 }
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   background-color: var(--bg-dark);
   color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* If using Next.js font variables */
+.font-poppins {
+  font-family: var(--font-poppins), sans-serif;
 }
 
 .bg-gray-800 {
@@ -22,6 +37,24 @@ body {
 
 .bg-gray-600 {
   background-color: var(--bg-gray-600) !important;
+}
+
+/* Form control dark theme */
+.form-control {
+  background-color: var(--bg-gray-700);
+  border-color: var(--bg-gray-600);
+  color: #fff;
+}
+
+.form-control:focus {
+  background-color: var(--bg-gray-700);
+  border-color: #667eea;
+  color: #fff;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.form-control::placeholder {
+  color: #9ca3af;
 }
 
 /* Custom scrollbar for dark theme */
@@ -42,20 +75,24 @@ body {
   background: var(--bg-gray-700);
 }
 
-/* Form control dark theme */
-.form-control {
-  background-color: var(--bg-gray-700);
-  border-color: var(--bg-gray-600);
-  color: #fff;
+/* Modal dark theme */
+.dark-modal .modal-content {
+  background-color: #1f2937;
+  border: 1px solid #374151;
 }
 
-.form-control:focus {
-  background-color: var(--bg-gray-700);
-  border-color: #667eea;
-  color: #fff;
-  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+.dark-modal .modal-header {
+  border-bottom: 1px solid #374151;
 }
 
-.form-control::placeholder {
-  color: #9ca3af;
+.dark-modal .modal-footer {
+  border-top: 1px solid #374151;
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

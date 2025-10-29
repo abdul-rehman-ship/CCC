@@ -1,19 +1,10 @@
-import { Poppins } from 'next/font/google';
-import 'bootstrap/dist/css/bootstrap.min.css';
 import { Toaster } from 'react-hot-toast';
 import type { Metadata } from 'next';
-
-// Configure Poppins font
-const poppins = Poppins({
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-  variable: '--font-poppins',
-});
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'CCC',
-  description: 'CCC Application',
+  title: 'Admin Dashboard',
+  description: 'Secure Admin Portal',
 };
 
 export default function RootLayout({
@@ -22,10 +13,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={poppins.variable}>
-      <body style={{ fontFamily: 'var(--font-poppins), sans-serif' }}>
+    <html lang="en">
+      <head>
+        {/* Import Poppins from Google Fonts via CSS */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body style={{ fontFamily: 'Poppins, sans-serif' }}>
         {children}
-        <Toaster />
+        <Toaster 
+          position="top-center"
+          toastOptions={{
+            className: 'bg-gray-800 text-white border-0',
+            style: {
+              background: '#1f2937',
+              color: '#fff',
+              border: '1px solid #374151',
+            },
+          }}
+        />
       </body>
     </html>
   );

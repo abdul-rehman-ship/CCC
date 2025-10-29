@@ -3,7 +3,7 @@
 import { Container, Navbar, Card, Button, Row, Col, ProgressBar, Nav } from 'react-bootstrap';
 import { useAdmin } from '../contexts/AdminContext';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 interface AdminDashboardProps {
   children?: React.ReactNode;
@@ -12,6 +12,7 @@ interface AdminDashboardProps {
 const AdminDashboard: React.FC<AdminDashboardProps> = ({ children }) => {
   const { adminKey, logout, sessionTimeLeft } = useAdmin();
   const pathname = usePathname();
+  const router = useRouter(); // Add useRouter for navigation
 
   const formatTime = (ms: number) => {
     const minutes = Math.floor(ms / 60000);
@@ -34,14 +35,20 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ children }) => {
     return pathname.startsWith(href);
   };
 
+  // Updated logout function with redirect
+  const handleLogout = () => {
+    logout(); // Call the original logout function
+    router.push('/'); // Redirect to home page
+  };
+
   return (
     <div className="min-vh-100 bg-dark text-white">
       {/* Navigation */}
       <Navbar bg="dark" variant="dark" expand="lg" className="border-bottom border-secondary">
         <Container fluid>
-          <Navbar.Brand className="fw-bold text-gradient d-flex align-items-center">
+          <Navbar.Brand className="fw-bold text-white d-flex align-items-center">
             <div className="bg-primary rounded p-2 me-2">
-              <span className="fw-bold text-white">LOGO</span>
+              <span className="fw-bold ">LOGO</span>
             </div>
             Admin Panel
           </Navbar.Brand>
@@ -74,7 +81,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ children }) => {
                   <small className="fw-semibold">{formatTime(sessionTimeLeft)}</small>
                 </div>
               </div>
-              <Button variant="outline-light" size="sm" onClick={logout}>
+              <Button variant="outline-light" size="sm" onClick={handleLogout}>
                 Logout
               </Button>
             </div>
