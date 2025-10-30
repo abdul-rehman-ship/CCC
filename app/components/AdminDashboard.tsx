@@ -26,6 +26,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ children }) => {
     { name: 'Staff', href: '/admin', key: 'staff' },
     { name: 'Clients', href: '/admin/clients', key: 'clients' },
     { name: 'Templates', href: '/admin/templates', key: 'templates' },
+      { name: 'Groups', href: '/admin/groups', key: 'groups' },
+      { name: 'Transactions', href: '/admin/transactions', key: 'transactions' }
   ];
 
   const isActivePath = (href: string) => {
